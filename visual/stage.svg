@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+<!-- Original atmospheric stage; no product imagery or trademark is embedded. -->
+<defs>
+ <radialGradient id="redHalo" cx=".5" cy=".8" r=".7">
+  <stop offset="0" stop-color="#f84b04" stop-opacity=".48"/>
+  <stop offset=".4" stop-color="#b82202" stop-opacity=".27"/>
+  <stop offset=".76" stop-color="#571003" stop-opacity=".1"/>
+  <stop offset="1" stop-color="#180803" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="baseHalo">
+  <stop offset="0" stop-color="#fff3a1" stop-opacity=".75"/>
+  <stop offset=".17" stop-color="#ffc400" stop-opacity=".8"/>
+  <stop offset=".42" stop-color="#ff7900" stop-opacity=".48"/>
+  <stop offset=".72" stop-color="#e83702" stop-opacity=".14"/>
+  <stop offset="1" stop-color="#831500" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="rayL" x1="760" y1="730" x2="95" y2="160" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#ffda16" stop-opacity=".82"/>
+  <stop offset=".22" stop-color="#ff7006" stop-opacity=".59"/>
+  <stop offset=".72" stop-color="#a92203" stop-opacity=".17"/>
+  <stop offset="1" stop-color="#490d02" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="rayR" x1="900" y1="745" x2="1510" y2="90" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#ffb400" stop-opacity=".9"/>
+  <stop offset=".25" stop-color="#f65000" stop-opacity=".64"/>
+  <stop offset=".7" stop-color="#a30e00" stop-opacity=".24"/>
+  <stop offset="1" stop-color="#240200" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="sliceL" x1="770" y1="705" x2="0" y2="445" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#fff06d" stop-opacity=".74"/>
+  <stop offset=".28" stop-color="#ff7c00" stop-opacity=".54"/>
+  <stop offset=".77" stop-color="#d02b00" stop-opacity=".15"/>
+  <stop offset="1" stop-color="#751000" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="sliceR" x1="825" y1="723" x2="1560" y2="435" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#ffdd44" stop-opacity=".6"/>
+  <stop offset=".28" stop-color="#ff6500" stop-opacity=".56"/>
+  <stop offset=".78" stop-color="#c42400" stop-opacity=".16"/>
+  <stop offset="1" stop-color="#340400" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="rimL" x1="0" y1="110" x2="780" y2="742" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#d22300" stop-opacity="0"/><stop offset=".6" stop-color="#f74700" stop-opacity=".22"/>
+  <stop offset="1" stop-color="#ffd84d" stop-opacity=".54"/>
+ </linearGradient>
+ <linearGradient id="rimR" x1="1540" y1="120" x2="830" y2="743" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#cb2303" stop-opacity="0"/><stop offset=".65" stop-color="#f95100" stop-opacity=".26"/>
+  <stop offset="1" stop-color="#ffc629" stop-opacity=".61"/>
+ </linearGradient>
+ <linearGradient id="floor" x1="0" y1="690" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#3d1402" stop-opacity=".24"/><stop offset=".4" stop-color="#140802" stop-opacity=".18"/><stop offset="1" stop-color="#080403" stop-opacity="0"/>
+ </linearGradient>
+ <filter id="largeBlur"><feGaussianBlur stdDeviation="30"/></filter>
+ <filter id="smallBlur"><feGaussianBlur stdDeviation="9"/></filter>
+ <filter id="rayFeather" x="-20%" y="-35%" width="140%" height="170%"><feGaussianBlur stdDeviation="22"/></filter>
+ <linearGradient id="centerBeam" x1="0" y1="535" x2="0" y2="785" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#a92500" stop-opacity="0"/>
+  <stop offset=".58" stop-color="#fa5b00" stop-opacity=".26"/>
+  <stop offset=".87" stop-color="#ffcf19" stop-opacity=".82"/>
+  <stop offset="1" stop-color="#ff7700" stop-opacity="0"/>
+ </linearGradient>
+</defs>
+<!-- The black negative space is intentional: no box/frame or cloudy texture. -->
+<ellipse cx="803" cy="605" rx="730" ry="410" fill="url(#redHalo)"/>
+<!-- Broad feathered directional light, tapering to the product. -->
+<g filter="url(#rayFeather)">
+<path d="M806 744 L-150 62 L-150 340 L640 757 Z" fill="url(#rayL)"/>
+<path d="M798 742 L-150 240 L-150 421 L668 757 Z" fill="url(#sliceL)"/>
+<path d="M740 752 L-128 560 L-128 690 L614 768 Z" fill="url(#sliceL)" opacity=".51"/>
+<path d="M814 752 L1710 40 L1710 342 L974 760 Z" fill="url(#rayR)"/>
+<path d="M821 746 L1700 272 L1700 408 L971 765 Z" fill="url(#sliceR)"/>
+<path d="M868 752 L1720 563 L1720 717 L986 767 Z" fill="url(#sliceR)" opacity=".48"/>
+</g>
+<!-- Two thin directional highlights emerge through the feathered light. -->
+<g filter="url(#smallBlur)">
+<path d="M-50 150 L777 742 L752 736 L-50 190 Z" fill="url(#rimL)"/>
+<path d="M1653 137 L837 742 L861 738 L1653 170 Z" fill="url(#rimR)"/>
+</g>
+<!-- A warm horizontal floor only, with believable contact glow. -->
+<path d="M0 755 Q800 712 1600 755 L1600 900 L0 900 Z" fill="url(#floor)"/>
+<ellipse cx="800" cy="754" rx="560" ry="75" fill="url(#baseHalo)" filter="url(#largeBlur)"/>
+<ellipse cx="800" cy="751" rx="422" ry="22" fill="url(#baseHalo)" filter="url(#smallBlur)"/>
+<path d="M440 762 Q800 748 1160 762 Q800 770 440 762Z" fill="#ffb10c" opacity=".67" filter="url(#smallBlur)"/>
+<path d="M525 756 Q800 748 1075 756" stroke="#ffe46b" stroke-opacity=".48" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M555 535 H1045 L1090 748 H510 Z" fill="url(#centerBeam)" opacity=".24"/>
+</svg>

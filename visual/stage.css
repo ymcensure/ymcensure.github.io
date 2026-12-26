@@ -1,0 +1,30 @@
+/* Behind a separate, original laptop mock. No external resources or JS. */
+.ymc-stage-atmosphere {
+  position:absolute; inset:0; overflow:hidden; pointer-events:none;
+  z-index:0; isolation:isolate; user-select:none;
+}
+.ymc-stage-atmosphere img {
+  display:block; position:absolute; inset:auto 0 0;
+  inline-size:100%; block-size:100%; object-fit:cover; object-position:50% 100%;
+  transform-origin:50% 88%;
+}
+@supports (animation-timeline: scroll(root block)) {
+  @media (prefers-reduced-motion: no-preference) and (prefers-reduced-transparency: no-preference) {
+    .ymc-stage-atmosphere img {
+      animation: ymc-stage-parallax 1s linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 700px;
+    }
+  }
+}
+@keyframes ymc-stage-parallax {
+  0% { transform:scale(1.015) translateY(-.45%); opacity:.92 }
+  52% { transform:scale(1.045) translateY(0); opacity:1 }
+  100% { transform:scale(1.025) translateY(.45%); opacity:.94 }
+}
+@media (max-width:680px) {
+  .ymc-stage-atmosphere img {object-fit:cover;object-position:50% 100%}
+}
+@media (prefers-reduced-motion:reduce),(prefers-reduced-transparency:reduce) {
+ .ymc-stage-atmosphere img {animation:none!important; transform:none!important; opacity:1}
+}

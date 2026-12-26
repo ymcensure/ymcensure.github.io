@@ -1,0 +1,68 @@
+/* An original CSS three-dimensional device. No raster fabrications; the real
+   user-provided recording is the front display plane, kept in its native ratio. */
+.ios-demo{margin-top:32px;gap:0;max-width:100%;isolation:isolate}
+.ios-demo-stage{position:relative;display:grid;place-items:center;perspective:1050px;perspective-origin:50% 43%;width:min(100%,520px);padding:17px 36px 22px;isolation:isolate;--rx:5deg;--ry:-12deg}
+.ios-demo-stage[data-pose-x="-2"]{--rx:-8deg}.ios-demo-stage[data-pose-x="-1"]{--rx:-3deg}.ios-demo-stage[data-pose-x="0"]{--rx:3deg}.ios-demo-stage[data-pose-x="1"]{--rx:6deg}.ios-demo-stage[data-pose-x="2"]{--rx:10deg}
+.ios-demo-stage[data-pose-y="-2"]{--ry:-18deg}.ios-demo-stage[data-pose-y="-1"]{--ry:-12deg}.ios-demo-stage[data-pose-y="0"]{--ry:-4deg}.ios-demo-stage[data-pose-y="1"]{--ry:8deg}.ios-demo-stage[data-pose-y="2"]{--ry:16deg}
+.ios-demo-stage:before{content:"";position:absolute;z-index:-1;left:8%;right:8%;height:27%;bottom:7px;background:radial-gradient(ellipse,#ffcd5b50,#e3611430 38%,transparent 72%);filter:blur(19px);pointer-events:none}
+.ios-demo-stage:after{content:"";position:absolute;z-index:-1;inset:auto 16% 12px;height:7%;background:radial-gradient(ellipse,#080301b8 1%,#13060078 37%,transparent 74%);filter:blur(5px);pointer-events:none}
+.ios-phone{position:relative;isolation:auto;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-origin:50% 57%;transition:transform 470ms cubic-bezier(.18,.75,.19,1);width:clamp(204px,20vw,258px);margin:auto;--phone-r:37px;--phone-bezel:8px;--half-depth:8px;--full-depth:16px}
+.ios-phone.intro-active{animation:ios-phone-arrive 930ms cubic-bezier(.16,.78,.2,1) both}
+@keyframes ios-phone-arrive{0%{transform:translateY(12px) rotateX(14deg) rotateY(-36deg)}100%{transform:translateY(0) rotateX(var(--rx)) rotateY(var(--ry))}}
+/* Each volume surface sits on a separate Z plane; the rails bridge the front
+   and rear planes so perspective reveals real edge thickness when turning. */
+.ios-phone-back,.ios-phone-core{position:absolute;inset:0;border-radius:var(--phone-r);pointer-events:none;backface-visibility:hidden}
+.ios-phone-back{transform:translateZ(calc(-1 * var(--half-depth)));background:linear-gradient(145deg,#8d8171 0,#383632 18%,#151616 56%,#564c3e 83%,#9f8564);box-shadow:0 12px 45px #050302b9,inset 0 0 0 1px #b49b7b76}
+.ios-phone-core{transform:translateZ(0);background:linear-gradient(90deg,#c3aa8d 0%,#56504a 7%,#211f1d 13%,#151412 80%,#7d6a54 98%,#d1af89);box-shadow:inset 0 0 0 1px #b6ae9c6a}
+.ios-phone-rail{position:absolute;pointer-events:none;background:linear-gradient(90deg,#292727,#a69a84 23%,#524c43 62%,#24211d 91%);border-radius:4px;box-shadow:inset 0 0 0 1px #b9a28450}
+.ios-phone-rail.left,.ios-phone-rail.right{top:var(--phone-r);height:calc(100% - var(--phone-r)*2);width:var(--full-depth)}
+.ios-phone-rail.left{left:0;transform-origin:left center;transform:translateZ(var(--half-depth)) rotateY(90deg)}
+.ios-phone-rail.right{right:0;transform-origin:right center;transform:translateZ(var(--half-depth)) rotateY(-90deg)}
+.ios-phone-rail.top,.ios-phone-rail.bottom{left:var(--phone-r);width:calc(100% - var(--phone-r)*2);height:var(--full-depth);background:linear-gradient(0deg,#292522,#a69a84 25%,#615548 59%,#312a23 100%)}
+.ios-phone-rail.top{top:0;transform-origin:center top;transform:translateZ(var(--half-depth)) rotateX(-90deg)}
+.ios-phone-rail.bottom{bottom:0;transform-origin:center bottom;transform:translateZ(var(--half-depth)) rotateX(90deg)}
+.ios-phone-rail.right:before,.ios-phone-rail.left:before,.ios-phone-rail.left:after{content:"";position:absolute;left:3px;right:3px;background:linear-gradient(90deg,#c5aa86,#73604c 46%,#4a4034);border:1px solid #534735;border-radius:3px;box-shadow:0 1px 3px #31281b;transform:translateZ(1px)}
+.ios-phone-rail.right:before{top:24%;height:14%}.ios-phone-rail.left:before{top:12%;height:7%}.ios-phone-rail.left:after{top:27%;height:19%}
+.ios-phone-face{display:block;position:relative;transform:translateZ(var(--half-depth));padding:var(--phone-bezel);border-radius:var(--phone-r);background:linear-gradient(150deg,#d1b99c 0%,#756f64 7%,#242320 17%,#0b0b0a 40%,#30291f 76%,#8c7455 87%,#d3b288 100%);box-shadow:inset 0 0 0 1px #c9b396c9,inset 0 0 0 3px #1c1c1bbf,0 1px 1px #ebce964b;backface-visibility:hidden}
+.ios-video-pane{position:relative;overflow:hidden;border-radius:calc(var(--phone-r) - var(--phone-bezel));background:#0b0b0b;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #0a0a09}
+.ios-video-pane video{display:block;width:100%;height:auto;object-fit:contain;background:#0b0b0b;outline-offset:-3px}
+.ios-video-pane video:focus-visible{outline:2px solid #ffd427}
+/* The highlight is confined to the device edge, never drawn over the video. */
+.ios-phone-face:after{content:"";position:absolute;inset:1px;pointer-events:none;border-radius:inherit;border:1px solid transparent;border-top-color:#e4d1ad81;border-left-color:#d3b99a45;border-right-color:#a8875e59}
+.ios-demo-controls{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;margin:0 auto 2px;padding:0 5px;color:#e4d8c8}
+.ios-demo-control{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:44px;padding:8px 15px;border-radius:10px;border:1px solid #6c5947;background:#1a130e;color:#ffe9ca;font:600 var(--small)/1.15 Onest,Arial,sans-serif;cursor:pointer;transition:background .18s ease,transform .15s ease}
+.ios-demo-control[hidden],.ios-demo-controls[hidden]{display:none}
+.ios-demo-control:hover{background:#2c1e14}.ios-demo-control:active{transform:scale(.97)}.ios-demo-control:focus-visible{outline:2px solid #ffd427;outline-offset:3px}
+.ios-demo-control svg{width:17px;height:17px;color:#ffd427}.ios-demo-control .ios-pause-symbol{display:none}.ios-demo-control[data-playing="true"] .ios-pause-symbol{display:block}.ios-demo-control[data-playing="true"] .ios-play-symbol{display:none}
+.ios-demo-status{margin:0 auto;max-width:38ch;color:#f0d7b9;font-size:var(--small);line-height:1.35}.ios-demo-status:empty{display:none}
+.phone-figure.ios-demo figcaption{margin-top:10px;font-size:clamp(13px,1.05vw,15px);max-width:90vw;background:#100b08;color:#e1d3c7}
+@media(max-width:720px){.phone-figure.ios-demo{margin-top:22px}.ios-demo-stage{width:100%;padding:13px 20px 17px;perspective:860px}.ios-phone{width:min(51vw,194px);--phone-r:29px;--phone-bezel:6px;--half-depth:6px;--full-depth:12px}.phone-figure.ios-demo figcaption{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){.ios-phone,.ios-phone.intro-active{transform:none!important;animation:none!important;transition:none!important}.ios-demo-control:active{transform:none}}
+
+/* A/B selector and explicit audio control, deliberately calm glass surfaces. */
+.ios-compare{display:flex;flex-direction:column;align-items:center;gap:7px;max-width:100%;margin:0 auto 2px;padding:0 12px;color:#e4d8c8}
+.ios-compare[hidden]{display:none}
+.ios-compare-row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;max-width:100%}
+.ios-segments{display:flex;align-items:center;gap:3px;padding:3px;border:1px solid #75645064;border-radius:12px;background:#1a130ee6;min-width:0}
+.ios-ab-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:74px;padding:8px 12px;border:0;border-radius:9px;font:650 var(--small)/1.2 Onest,Arial,sans-serif;color:#e9dfd4;background:transparent;cursor:pointer;transition:transform 270ms cubic-bezier(.22,1.16,.35,1),background 160ms ease}
+.ios-ab-button[aria-pressed="true"]{background:#e8c247;color:#171307;box-shadow:0 1px 5px #08040332}
+.ios-ab-button[aria-pressed="false"]:hover{background:#4b332361}
+.ios-ab-button:active,.ios-ab-button[data-glass-pressed="true"]{transform:scale(.97);transition:transform 105ms ease}
+.ios-ab-button:focus-visible{outline:2.5px solid #ffd427;outline-offset:3px;border-radius:9px}
+.ios-compare-label{font-size:var(--small);line-height:1.35;color:#e1d3c7;text-align:center;min-height:1.35em}
+.ios-demo-control,.ios-demo-control:hover{background:var(--glass-solid,#1d1814);border:1px solid var(--glass-edge,#75645064);border-radius:12px;box-shadow:none;transition:transform 280ms cubic-bezier(.22,1.16,.35,1),border-color 160ms ease}
+.ios-demo-control:hover{border-color:var(--glass-top-edge,#998064)}
+.ios-demo-control:active,.ios-demo-control[data-glass-pressed="true"]{transform:scale(.97);transition:transform 105ms ease}
+.ios-sound-control{min-width:110px;padding-inline:11px}
+.ios-sound-control .ios-speaker-on{display:none}.ios-sound-control[data-sound="true"] .ios-speaker-on{display:block}.ios-sound-control[data-sound="true"] .ios-speaker-off{display:none}
+.ios-sound-control[data-sound="true"]{color:#fff3d4;border-color:#c49b4d95}
+.ios-noscript-note{font-size:var(--small);color:#e1d3c7;max-width:40ch;margin:0 auto 10px;padding-inline:14px}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .ios-segments{background:rgba(30,22,17,.67);backdrop-filter:blur(12px) saturate(1.35);-webkit-backdrop-filter:blur(12px) saturate(1.35)}
+ .ios-demo-control,.ios-demo-control:hover{background:var(--glass-transmission,rgba(29,23,18,.72));backdrop-filter:blur(12px) saturate(1.35);-webkit-backdrop-filter:blur(12px) saturate(1.35)}
+}
+@media(max-width:370px){.ios-compare-row{gap:7px}.ios-ab-button{min-width:66px;padding-inline:10px}.ios-sound-control{min-width:0;padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){.ios-ab-button,.ios-ab-button:active,.ios-ab-button[data-glass-pressed="true"],.ios-demo-control,.ios-demo-control:active{transition:none!important;transform:none!important}}
+@media(prefers-reduced-transparency:reduce){.ios-segments{background:#1a130e!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.ios-demo-control,.ios-demo-control:hover{background:var(--glass-solid,#1d1814)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+
+.ios-sound-control:disabled{opacity:.68;cursor:default}
