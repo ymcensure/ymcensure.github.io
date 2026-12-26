@@ -92,7 +92,7 @@ footer{background:#080706;border-top:1px solid #332a22}.footer-inner{max-width:1
 }
 @media(max-width:370px){.hero-copy h1{font-size:1.84rem}.hero-copy{padding-inline:17px}.features,.versions,.reading-head,.reading-list{padding-inline:18px}.screen{font-size:6.5px}.laptop{width:85vw}.platform-hero .hero-copy h1{font-size:2rem}}
 /* Only short entrance/press cues. The full product and content render without JS. */
-@media(prefers-reduced-motion:no-preference){.motion-enter{animation:lightRise 390ms cubic-bezier(.22,1,.36,1) both;animation-delay:var(--delay,0ms)}[data-motion-delay="1"]{--delay:40ms}[data-motion-delay="2"]{--delay:80ms}[data-motion-delay="3"]{--delay:120ms}@keyframes lightRise{from{transform:translateY(9px);opacity:.9}to{transform:translateY(0);opacity:1}}@keyframes lightSolid{from{transform:translateY(8px)}to{transform:translateY(0)}}.motion-enter:focus-within{animation:none;opacity:1;transform:none}.doc-row>svg:last-child,.platform-badge>svg:last-child{transition:transform 220ms cubic-bezier(.22,1,.36,1)}@media(hover:hover) and (pointer:fine){.doc-row:hover>svg:last-child,.platform-badge:hover>svg:last-child{transform:translateX(3px)}}}
+@media(prefers-reduced-motion:no-preference){.motion-enter{animation:lightRise 540ms cubic-bezier(.22,1,.36,1) both;animation-delay:var(--delay,0ms)}[data-motion-delay="1"]{--delay:40ms}[data-motion-delay="2"]{--delay:80ms}[data-motion-delay="3"]{--delay:120ms}@keyframes lightRise{from{transform:translateY(12px);opacity:.88}to{transform:translateY(0);opacity:1}}@keyframes lightSolid{from{transform:translateY(8px)}to{transform:translateY(0)}}.motion-enter:focus-within{animation:none;opacity:1;transform:none}.doc-row>svg:last-child,.platform-badge>svg:last-child{transition:transform 310ms cubic-bezier(.22,1,.36,1)}@media(hover:hover) and (pointer:fine){.doc-row:hover>svg:last-child,.platform-badge:hover>svg:last-child{transform:translateX(3px)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.motion-enter{opacity:1!important;transform:none!important}}
 @media(prefers-reduced-transparency:reduce){.motion-enter{animation-name:lightSolid}.ymc-stage-atmosphere img{opacity:1!important}.screen-settings,.phone-settings span,.phone-status{background:#25211e}}
 
@@ -131,7 +131,7 @@ footer{background:#080706;border-top:1px solid #332a22}.footer-inner{max-width:1
  position:relative;isolation:isolate;border-radius:12px;
  --glass-lx:50%;--glass-ly:10%;
  box-shadow:0 4px 12px #08040332;
- transform:scale(1);transition:transform 280ms cubic-bezier(.22,1.16,.35,1),box-shadow 180ms ease;
+ transform:scale(1);transition:transform 340ms cubic-bezier(.22,1,.36,1),box-shadow 260ms ease,border-color 260ms ease,--glass-lx 240ms cubic-bezier(.22,1,.36,1),--glass-ly 240ms cubic-bezier(.22,1,.36,1);
 }
 .button{
  --glass-solid:#ffd427;--glass-transmission:rgba(255,214,44,.90);
@@ -157,7 +157,7 @@ footer{background:#080706;border-top:1px solid #332a22}.footer-inner{max-width:1
 .button::before,.telegram-button::before,.platform-badge::before,.ios-demo-control::before{
  content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;z-index:-1;
  background:radial-gradient(ellipse at var(--glass-lx) var(--glass-ly),var(--glass-flare),transparent 65%);
- opacity:.45;transition:opacity 160ms ease;
+ opacity:.45;transition:opacity 260ms ease;
 }
 .button::after,.telegram-button::after{
  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
@@ -180,7 +180,7 @@ footer{background:#080706;border-top:1px solid #332a22}.footer-inner{max-width:1
 .device-figure .laptop{
  --lap-rx:0deg;--lap-ry:0deg;--lap-scale:1;
  transform:none;
- transform-origin:50% 52%;transition:transform 520ms cubic-bezier(.2,.82,.22,1);
+ transform-origin:50% 52%;transition:transform 640ms cubic-bezier(.22,1,.36,1);
 }
 .device-figure .laptop[data-lap-x="-2"]{--lap-rx:-4deg}.device-figure .laptop[data-lap-x="-1"]{--lap-rx:-2deg}.device-figure .laptop[data-lap-x="0"]{--lap-rx:0deg}.device-figure .laptop[data-lap-x="1"]{--lap-rx:2deg}.device-figure .laptop[data-lap-x="2"]{--lap-rx:4deg}
 .device-figure .laptop[data-lap-y="-2"]{--lap-ry:-7deg}.device-figure .laptop[data-lap-y="-1"]{--lap-ry:-3.5deg}.device-figure .laptop[data-lap-y="0"]{--lap-ry:0deg}.device-figure .laptop[data-lap-y="1"]{--lap-ry:3.5deg}.device-figure .laptop[data-lap-y="2"]{--lap-ry:7deg}
@@ -199,4 +199,65 @@ footer{background:#080706;border-top:1px solid #332a22}.footer-inner{max-width:1
 @media(prefers-reduced-transparency:reduce){
  .button,.button:hover,.telegram-button,.telegram-button:hover,.platform-badge,.platform-badge:hover,.ios-demo-control,.ios-demo-control:hover{background:var(--glass-solid)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
  .button::before,.telegram-button::before,.platform-badge::before,.ios-demo-control::before{opacity:0!important;transition:none!important}
+}
+
+/* Continuous glass highlight interpolation where supported. Older engines
+   retain the existing discrete highlight with no change to interaction. */
+@property --glass-lx{syntax:"<percentage>";inherits:true;initial-value:50%}
+@property --glass-ly{syntax:"<percentage>";inherits:true;initial-value:10%}
+
+/* Restrained finishing motion: no layout changes, fake controls or loops. */
+@media(prefers-reduced-motion:no-preference){
+ .feature-line-icon{transition:color 340ms ease}
+ .feature-line-icon svg,.platform-badge>svg:first-child{
+  transform-origin:center;transition:transform 360ms cubic-bezier(.22,1,.36,1),color 340ms ease;
+ }
+ .plain-link,.quiet-link,.subnav a,.footer-inner nav a,.footer-external a{transition:color 220ms ease}
+ .feature-item:active .feature-line-icon{color:#fff5e8}
+ .feature-item:active .feature-line-icon svg{transform:scale(.94)}
+ @media(hover:hover) and (pointer:fine){
+  .feature-item:hover .feature-line-icon{color:#fff5e8}
+  .feature-item:hover .feature-line-icon svg{transform:translateY(-2px) scale(1.055)}
+  .platform-badge:hover>svg:first-child{color:#fff;transform:translateY(-1px) scale(1.05)}
+ }
+}
+
+/* Bounded, event-driven device tilt. Static and scroll fallbacks remain. */
+@media(prefers-reduced-motion:no-preference){
+ .device-figure .laptop[data-tilt-active="true"]{transform:perspective(1800px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) rotateZ(calc(var(--tilt-y,0deg) * .45)) scale(.978);animation:none;transition:transform 150ms ease-out}
+ .ios-demo-stage[data-tilt-active="true"] .ios-phone{transform:rotateX(calc(3deg + var(--tilt-x,0deg))) rotateY(var(--tilt-y,0deg)) rotateZ(calc(var(--tilt-y,0deg) * .50));animation:none;transition:transform 150ms ease-out}
+ [data-tilt-x="-8"]{--tilt-x:-8deg}
+ [data-tilt-x="-7"]{--tilt-x:-7deg}
+ [data-tilt-x="-6"]{--tilt-x:-6deg}
+ [data-tilt-x="-5"]{--tilt-x:-5deg}
+ [data-tilt-x="-4"]{--tilt-x:-4deg}
+ [data-tilt-x="-3"]{--tilt-x:-3deg}
+ [data-tilt-x="-2"]{--tilt-x:-2deg}
+ [data-tilt-x="-1"]{--tilt-x:-1deg}
+ [data-tilt-x="0"]{--tilt-x:0deg}
+ [data-tilt-x="1"]{--tilt-x:1deg}
+ [data-tilt-x="2"]{--tilt-x:2deg}
+ [data-tilt-x="3"]{--tilt-x:3deg}
+ [data-tilt-x="4"]{--tilt-x:4deg}
+ [data-tilt-x="5"]{--tilt-x:5deg}
+ [data-tilt-x="6"]{--tilt-x:6deg}
+ [data-tilt-x="7"]{--tilt-x:7deg}
+ [data-tilt-x="8"]{--tilt-x:8deg}
+ [data-tilt-y="-8"]{--tilt-y:-8deg}
+ [data-tilt-y="-7"]{--tilt-y:-7deg}
+ [data-tilt-y="-6"]{--tilt-y:-6deg}
+ [data-tilt-y="-5"]{--tilt-y:-5deg}
+ [data-tilt-y="-4"]{--tilt-y:-4deg}
+ [data-tilt-y="-3"]{--tilt-y:-3deg}
+ [data-tilt-y="-2"]{--tilt-y:-2deg}
+ [data-tilt-y="-1"]{--tilt-y:-1deg}
+ [data-tilt-y="0"]{--tilt-y:0deg}
+ [data-tilt-y="1"]{--tilt-y:1deg}
+ [data-tilt-y="2"]{--tilt-y:2deg}
+ [data-tilt-y="3"]{--tilt-y:3deg}
+ [data-tilt-y="4"]{--tilt-y:4deg}
+ [data-tilt-y="5"]{--tilt-y:5deg}
+ [data-tilt-y="6"]{--tilt-y:6deg}
+ [data-tilt-y="7"]{--tilt-y:7deg}
+ [data-tilt-y="8"]{--tilt-y:8deg}
 }

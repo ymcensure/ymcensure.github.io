@@ -142,3 +142,76 @@
   listen(transparency,()=>{if(transparency.matches)controls.forEach(clearLight);});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll();});window.addEventListener('pagehide',stopAll);
 })();
+
+/* Device tilt, only where the browser already provides motion data.
+   No permission prompt, storage, network, logging or visible controls.
+   The original pointer/scroll animation is always the fallback. */
+(()=>{
+  if(!window.isSecureContext||!('DeviceOrientationEvent' in window)||!('IntersectionObserver' in window)||typeof window.matchMedia!=='function')return;
+  const coarse=window.matchMedia('(pointer: coarse)');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const model=document.querySelector('.device-figure .laptop')||document.querySelector('[data-ios-demo-stage]');
+  if(!model)return;
+  let visible=false,listening=false,base=null,last=0,noDataTimer=0;
+  let fx=0,fy=0;
+  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+  const shortest=(n)=>((n+540)%360)-180;
+  const allowed=()=>coarse.matches&&!reduced.matches;
+  function neutral(){
+    delete model.dataset.tiltActive;delete model.dataset.tiltX;delete model.dataset.tiltY;
+    base=null;fx=fy=0;last=0;
+  }
+  function clearTimer(){if(noDataTimer){clearTimeout(noDataTimer);noDataTimer=0;}}
+  function detach(){
+    if(listening)window.removeEventListener('deviceorientation',orientation);
+    listening=false;clearTimer();neutral();
+  }
+  function angle(){return Number(window.screen?.orientation?.angle??window.orientation??0)||0;}
+  function orientation(event){
+    if(!listening)return;
+    if(!visible||document.hidden||!allowed()){detach();return;}
+    if(!Number.isFinite(event.beta)||!Number.isFinite(event.gamma))return;
+    clearTimer();
+    const a=angle();
+    if(!base||base.angle!==a){
+      base={beta:event.beta,gamma:event.gamma,angle:a};
+      fx=fy=0;last=0;
+      model.classList.remove('laptop-intro');
+      model.querySelector('.ios-phone')?.classList.remove('intro-active');
+      model.dataset.tiltX='0';model.dataset.tiltY='0';model.dataset.tiltActive='true';
+      return;
+    }
+    const now=performance.now();if(now-last<33)return;last=now;
+    const dx=shortest(event.gamma-base.gamma),dy=shortest(event.beta-base.beta);
+    const radians=a*Math.PI/180;
+    const x=clamp((-dy*Math.cos(radians)+dx*Math.sin(radians))*.48,-8,8);
+    const y=clamp((dx*Math.cos(radians)+dy*Math.sin(radians))*.48,-8,8);
+    fx+=.58*(x-fx);fy+=.58*(y-fy);
+    const ix=String(Math.round(fx)),iy=String(Math.round(fy));
+    if(model.dataset.tiltX!==ix)model.dataset.tiltX=ix;
+    if(model.dataset.tiltY!==iy)model.dataset.tiltY=iy;
+  }
+  function attach(){
+    if(!visible||document.hidden||!allowed()||listening)return;
+    listening=true;base=null;fx=fy=0;last=0;
+    window.addEventListener('deviceorientation',orientation,{passive:true});
+    noDataTimer=setTimeout(()=>{if(listening&&!base)detach();},4000);
+  }
+  const observer=new IntersectionObserver(entries=>{
+    const entry=entries.find(e=>e.target===model);
+    if(!entry)return;
+    const next=entry.isIntersecting&&entry.intersectionRatio>=.12;
+    if(next===visible)return;
+    visible=next;
+    if(visible)attach();else detach();
+  },{threshold:[0,.12]});
+  observer.observe(model);
+  const preferenceChanged=()=>{if(!allowed())detach();else attach();};
+  for(const query of [coarse,reduced]){
+    if(query.addEventListener)query.addEventListener('change',preferenceChanged);
+    else if(query.addListener)query.addListener(preferenceChanged);
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)detach();else attach();});
+  window.addEventListener('pagehide',detach);
+  window.addEventListener('pageshow',attach);
+})();
