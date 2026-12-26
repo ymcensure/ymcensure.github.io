@@ -143,35 +143,75 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll();});window.addEventListener('pagehide',stopAll);
 })();
 
-/* Device tilt, only where the browser already provides motion data.
-   No permission prompt, storage, network, logging or visible controls.
-   The original pointer/scroll animation is always the fallback. */
+/* Device tilt, with an explicit optional Safari permission gesture.
+   Sensor values exist only in this page's transient animation state.
+   No logging, storage, network or automatic permission prompts. */
 (()=>{
   if(!window.isSecureContext||!('DeviceOrientationEvent' in window)||!('IntersectionObserver' in window)||typeof window.matchMedia!=='function')return;
   const coarse=window.matchMedia('(pointer: coarse)');
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const model=document.querySelector('.device-figure .laptop')||document.querySelector('[data-ios-demo-stage]');
   if(!model)return;
-  let visible=false,listening=false,base=null,last=0,noDataTimer=0;
+  const isPhone=model.matches('[data-ios-demo-stage]');
+  const permissionAPI=typeof window.DeviceOrientationEvent.requestPermission==='function';
+  let permission=permissionAPI?'unknown':'implicit';
+  let pageActive=true,visible=false,listening=false,base=null,last=0,noDataTimer=0;
+  let offer=false,unavailable=false,note=null,trigger=null,status=null;
   let fx=0,fy=0;
   const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   const shortest=(n)=>((n+540)%360)-180;
   const allowed=()=>coarse.matches&&!reduced.matches;
+  const eligible=()=>pageActive&&visible&&!document.hidden&&allowed();
   function neutral(){
     delete model.dataset.tiltActive;delete model.dataset.tiltX;delete model.dataset.tiltY;
     base=null;fx=fy=0;last=0;
   }
   function clearTimer(){if(noDataTimer){clearTimeout(noDataTimer);noDataTimer=0;}}
+  function ensureAffordance(){
+    if(note)return true;
+    const caption=model.closest('figure')?.querySelector('figcaption');
+    if(!caption)return false;
+    note=document.createElement('span');
+    note.className='tilt-permission-note';note.hidden=true;
+    trigger=document.createElement('button');
+    trigger.type='button';trigger.className='tilt-permission-trigger';
+    trigger.textContent='Коснитесь корпуса, чтобы разрешить наклон.';
+    trigger.setAttribute('aria-label','Разрешить доступ к датчику наклона для анимации модели');
+    trigger.addEventListener('click',askPermission);
+    status=document.createElement('span');
+    status.className='tilt-permission-status';status.hidden=true;
+    status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+    note.append(trigger,status);caption.append(note);
+    return true;
+  }
+  function refreshAffordance(){
+    const ask=permissionAPI&&eligible()&&permission==='unknown'&&offer&&!base;
+    let message='';
+    if(permissionAPI&&eligible()&&!ask){
+      if(permission==='pending')message='Ожидаем разрешение на наклон…';
+      else if(permission==='denied')message='Наклон не разрешён. Обычная анимация сохранена.';
+      else if(unavailable)message='Датчик наклона недоступен. Обычная анимация сохранена.';
+    }
+    const show=ask||Boolean(message);
+    if(!show){if(note)note.hidden=true;delete model.dataset.tiltRequest;return;}
+    if(!ensureAffordance())return;
+    note.hidden=false;trigger.hidden=!ask;status.hidden=ask;
+    status.textContent=message;
+    if(ask)model.dataset.tiltRequest='true';else delete model.dataset.tiltRequest;
+  }
   function detach(){
     if(listening)window.removeEventListener('deviceorientation',orientation);
-    listening=false;clearTimer();neutral();
+    listening=false;clearTimer();neutral();offer=false;refreshAffordance();
   }
   function angle(){return Number(window.screen?.orientation?.angle??window.orientation??0)||0;}
   function orientation(event){
     if(!listening)return;
-    if(!visible||document.hidden||!allowed()){detach();return;}
+    if(!eligible()){detach();return;}
     if(!Number.isFinite(event.beta)||!Number.isFinite(event.gamma))return;
-    clearTimer();
+    // Some Safari sessions already have permission and deliver events without
+    // requesting anything. Valid data always wins over a permission hint.
+    if(permissionAPI&&permission==='unknown')permission='granted';
+    offer=false;unavailable=false;clearTimer();refreshAffordance();
     const a=angle();
     if(!base||base.angle!==a){
       base={beta:event.beta,gamma:event.gamma,angle:a};
@@ -192,11 +232,54 @@
     if(model.dataset.tiltY!==iy)model.dataset.tiltY=iy;
   }
   function attach(){
-    if(!visible||document.hidden||!allowed()||listening)return;
-    listening=true;base=null;fx=fy=0;last=0;
+    if(!eligible()||listening||permission==='denied'||permission==='pending'){refreshAffordance();return;}
+    listening=true;neutral();offer=false;unavailable=false;refreshAffordance();
     window.addEventListener('deviceorientation',orientation,{passive:true});
-    noDataTimer=setTimeout(()=>{if(listening&&!base)detach();},4000);
+    // A short passive probe detects already-available data before offering an
+    // explicit gesture. Other browsers keep the original silent fallback.
+    const needsProbe=permissionAPI&&permission==='unknown';
+    noDataTimer=setTimeout(()=>{
+      noDataTimer=0;
+      if(!listening||base)return;
+      if(!eligible()){detach();return;}
+      if(needsProbe&&permission==='unknown'){offer=true;refreshAffordance();return;}
+      unavailable=permissionAPI&&permission==='granted';
+      detach();
+    },needsProbe?1200:4000);
   }
+  function declinePermission(){
+    permission='denied';offer=false;unavailable=false;detach();
+  }
+  function askPermission(event){
+    // Calling requestPermission must happen synchronously in this deliberate
+    // trusted tap/keyboard click, not in an observer, timer or unrelated click.
+    if(!event.isTrusted||!permissionAPI||permission!=='unknown'||!offer||base||!eligible())return;
+    permission='pending';offer=false;detach();
+    let result;
+    try{result=window.DeviceOrientationEvent.requestPermission();}catch(_){declinePermission();return;}
+    Promise.resolve(result).then(value=>{
+      // Only the explicit permission result can end this pending state.
+      if(permission!=='pending')return;
+      if(value!=='granted'){declinePermission();return;}
+      permission='granted';unavailable=false;detach();attach();
+    },()=>{if(permission==='pending')declinePermission();});
+  }
+  if(permissionAPI)model.addEventListener('click',event=>{
+    const target=event.target;
+    if(!(target instanceof Element)||target.closest('a,button,input,select,textarea,audio,[role="button"]'))return;
+    // Treat the rendered phone body as one explicit tap surface. Its video
+    // surface is included only when native controls have been replaced by
+    // the separate, active custom controls; native media is never touched.
+    if(isPhone){
+      if(!target.closest('.ios-phone'))return;
+      if(target.closest('video,.ios-video-pane')){
+        const video=model.querySelector('video[data-ios-demo-video]');
+        const controls=model.closest('figure')?.querySelector('[data-ios-demo-controls]');
+        if(!video||video.controls||!controls||controls.hidden)return;
+      }
+    }else if(target.closest('video'))return;
+    askPermission(event);
+  });
   const observer=new IntersectionObserver(entries=>{
     const entry=entries.find(e=>e.target===model);
     if(!entry)return;
@@ -212,6 +295,6 @@
     else if(query.addListener)query.addListener(preferenceChanged);
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)detach();else attach();});
-  window.addEventListener('pagehide',detach);
-  window.addEventListener('pageshow',attach);
+  window.addEventListener('pagehide',()=>{pageActive=false;detach();});
+  window.addEventListener('pageshow',()=>{pageActive=true;attach();});
 })();
