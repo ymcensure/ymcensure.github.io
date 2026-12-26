@@ -7,6 +7,7 @@
   const links=[...menu.querySelectorAll('.platform-select-option')];
   if(!trigger||!links.length)return;
   menu.dataset.platformEnhanced='';
+  let keyboardTab=false;
   const close=(returnFocus=false)=>{
     if(returnFocus)trigger.focus({preventScroll:true});
     menu.open=false;
@@ -17,7 +18,7 @@
         menu.open=true;
         // After the ordinary anchor action, announce the expanded disclosure
         // to keyboard/screen-reader users without changing its scroll target.
-        window.requestAnimationFrame(()=>{
+        if(event.detail===0)window.requestAnimationFrame(()=>{
           const focus=document.activeElement;
           if(menu.open&&(focus===anchor||focus===document.getElementById('versions')||focus===document.body))trigger.focus({preventScroll:true});
         });
@@ -36,13 +37,23 @@
     }
   });
   document.addEventListener('keydown',event=>{
+    keyboardTab=event.key==='Tab';
     if(event.key==='Escape'&&menu.open){event.preventDefault();close(true);}
   });
-  document.addEventListener('pointerdown',event=>{
-    if(menu.open&&!menu.contains(event.target)&&!event.target.closest('[data-platform-open]'))close();
+  document.addEventListener('keyup',event=>{if(event.key==='Tab')keyboardTab=false;});
+  // Touch browsers can blur the summary before dispatching the link click.
+  // Keep the native disclosure open during the entire tap; only the click on
+  // an outside target (after pointer hit-testing) or an actual Tab exit closes it.
+  document.addEventListener('pointerdown',()=>{keyboardTab=false;},true);
+  document.addEventListener('touchstart',()=>{keyboardTab=false;},{capture:true,passive:true});
+  document.addEventListener('click',event=>{
+    const path=typeof event.composedPath==='function'?event.composedPath():[];
+    const target=event.target;
+    const opener=target instanceof Element&&target.closest('[data-platform-open]');
+    if(menu.open&&!path.includes(menu)&&!menu.contains(target)&&!opener)close();
   });
   menu.addEventListener('focusout',event=>{
-    if(menu.open&&event.relatedTarget&&!menu.contains(event.relatedTarget))close();
+    if(keyboardTab&&menu.open&&event.relatedTarget&&!menu.contains(event.relatedTarget))close();
   });
   window.addEventListener('pagehide',()=>close());
 })();

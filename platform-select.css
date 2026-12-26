@@ -34,3 +34,13 @@
 @media(max-width:720px){.platform-select{margin-top:22px;max-width:330px}.platform-select-trigger{min-height:58px;padding-inline:14px;gap:10px;border-radius:15px}.platform-select-option{padding-inline:10px;gap:10px}}
 @media(prefers-reduced-transparency:reduce){.platform-select-trigger,.platform-select-trigger:hover,.platform-select-panel{background:#28211a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.platform-select-panel{animation:none!important}.platform-select-option:hover,.platform-select-option:focus-visible{background:#3a3126}}
 @media(prefers-reduced-motion:reduce){.platform-select-trigger,.platform-select-trigger:active,.platform-select-option,.platform-select-option:active,.platform-select-option>svg:last-child{transform:none!important;transition:none!important}.platform-select-chevron{transition:none!important}.platform-select-panel{animation:none!important}}
+
+/* Keep touch targets physically stable through browser focus/click synthesis.
+   The same native dropdown opens in document flow on narrow/coarse screens;
+   its rows never overlap other links or move under a finger as it is lifted. */
+.platform-select-trigger,.platform-select-option{touch-action:manipulation}
+@media (max-width:720px),(pointer:coarse){
+ .platform-select[data-platform-enhanced]>.platform-select-panel{position:static;inset:auto;z-index:auto;transform-origin:center top}
+ .platform-select-trigger,.platform-select-trigger:active,.platform-select-option,.platform-select-option:active,.platform-select-option:hover>svg:last-child{transform:none!important}
+ .platform-select[data-platform-enhanced][open]>.platform-select-panel{animation:none!important;transform:none!important;opacity:1}
+}
