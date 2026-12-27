@@ -1,0 +1,7 @@
+/* Native controls stay on top. CSS backdrop remains the always-available fallback. */
+[data-liquid-glass="webgl"]{isolation:isolate}
+.liquid-glass-lens{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:inherit;z-index:-1;pointer-events:none;user-select:none;opacity:.9;contain:strict}
+.button[data-liquid-glass="webgl"]::before,.telegram-button[data-liquid-glass="webgl"]::before,.platform-badge[data-liquid-glass="webgl"]::before,.ios-demo-control[data-liquid-glass="webgl"]::before{opacity:.15}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){.liquid-glass-lens{display:none!important}}
+/* Primary and channel buttons read as a continuous glass capsule, not plastic bevels. */
+.button,.telegram-button,.button:focus-visible,.telegram-button:focus-visible{border-radius:999px}

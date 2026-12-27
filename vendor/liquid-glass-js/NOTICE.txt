@@ -1,0 +1,3 @@
+Liquid Glass JS by Armagan Amcalar (MIT).
+Source: https://github.com/dashersw/liquid-glass-js/tree/78cb6ccb0b9987bb60a88b14ccbd13a9e6e8ab2a
+YMcensure adaptation: signed distance shapes, edge/rim and refraction derived from container.js. Uses a bounded local decorative texture instead of html2canvas page snapshots, one shared context, native interactive elements, static fallback. No upstream demo, remote scripts, or page capture included.
