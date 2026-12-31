@@ -1,0 +1,31 @@
+/* Compact project navigation and a privacy feature, consistent with both site themes. */
+.masthead .utility-links{position:absolute;right:36px;top:28px;gap:2px;padding:3px 5px;border:1px solid rgba(232,201,158,.16);border-radius:25px;background:rgba(37,28,21,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.055)}
+.masthead .utility-links .plain-link{position:relative;justify-content:center;min-height:44px;padding:0 13px;border-radius:20px;white-space:nowrap;text-decoration:none;transition:color .2s,background .2s,transform .2s}
+.masthead .utility-links .plain-link:hover,.masthead .utility-links .plain-link:focus-visible{color:var(--text);background:rgba(243,198,115,.10)}
+.masthead .utility-links .plain-link:active{transform:scale(.96)}
+.masthead .utility-links .plain-link[aria-current=page]{color:#ffdd79;background:rgba(255,207,95,.12);font-weight:700}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.masthead .utility-links{backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}}
+html[data-theme=light] .masthead .utility-links{background:rgba(255,255,255,.72);border-color:#e1d2bf;box-shadow:inset 0 1px 0 #fff}
+html[data-theme=light] .masthead .utility-links .plain-link[aria-current=page]{background:#ffe6ad;color:#754414}
+html[data-theme=light] .masthead .utility-links .plain-link:hover,html[data-theme=light] .masthead .utility-links .plain-link:focus-visible{background:#f8ebd9;color:#5c3518}
+@media (min-width:721px) and (max-width:980px){.masthead .masthead-inner{height:auto;min-height:111px;flex-direction:column;padding-top:20px;gap:5px}.masthead .utility-links{position:static;margin:0}}
+@media(max-width:720px){.masthead .masthead-inner{padding-bottom:5px}.masthead .utility-links{position:static;margin-top:5px;gap:0;padding:2px 4px}.masthead .utility-links .plain-link{min-height:44px;padding-inline:12px;font-size:.84rem}}
+@media(max-width:370px){.masthead .utility-links .plain-link{padding-inline:10px}}
+.privacy-card{width:min(calc(100% - 46px),964px);margin:0 auto 62px;padding:clamp(22px,3.5vw,38px);border-radius:24px;border:1px solid #493729;background:radial-gradient(ellipse at 0% 0%,#32241a,#191511 72%);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(16px,2.7vw,27px);text-align:left}
+.privacy-icon{width:58px;height:58px;display:grid;place-items:center;flex-shrink:0;background:linear-gradient(145deg,#614521,#332719);border:1px solid #82653e;border-radius:17px;color:#ffe18e;box-shadow:inset 0 1px 0 #ffffff19}
+.privacy-icon svg{width:31px;height:31px}
+.privacy-label{color:#e8c28e;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;margin:0 0 8px}
+.privacy-card h2{font-size:clamp(1.45rem,2.5vw,2rem);color:var(--text);line-height:1.16;margin:0 0 8px}
+.privacy-card p:not(.privacy-label){font-size:var(--small);line-height:1.55;color:var(--muted);max-width:58ch}
+.privacy-card .quiet-link{color:#f4ce8c;white-space:nowrap}
+.privacy-card .quiet-link svg{width:20px;height:20px}
+.about-privacy .privacy-card{width:100%;margin:0 0 18px;grid-template-columns:auto minmax(0,1fr)}
+.about-privacy .about-note{margin-top:16px}
+.privacy-footnote{font-size:var(--small);color:var(--muted);line-height:1.55;margin:14px 0}
+html[data-theme=light] .privacy-card{background:radial-gradient(ellipse at 0% 0%,#fff1d5,#fffaf2 72%);border-color:#dfcdb5}
+html[data-theme=light] .privacy-icon{background:linear-gradient(145deg,#fff3d1,#ffdda1);border-color:#e8c479;color:#74400d}
+html[data-theme=light] .privacy-label,html[data-theme=light] .privacy-card .quiet-link{color:#8f4a0b}
+html[data-theme=light] .privacy-card p:not(.privacy-label),html[data-theme=light] .privacy-footnote{color:#695648}
+@media(max-width:720px){.privacy-card{width:calc(100% - 40px);margin-bottom:38px;padding:20px;grid-template-columns:42px minmax(0,1fr);gap:13px;border-radius:18px;align-items:start}.privacy-icon{width:42px;height:42px;border-radius:13px}.privacy-icon svg{width:26px;height:26px}.privacy-card .quiet-link{grid-column:2;justify-self:start;min-height:44px;white-space:normal}.privacy-label{font-size:.69rem}.privacy-card h2{font-size:1.36rem}}
+@media(prefers-reduced-motion:reduce){.masthead .utility-links .plain-link{transition:none}.masthead .utility-links .plain-link:active{transform:none}}
+@media(prefers-reduced-transparency:reduce){.masthead .utility-links{backdrop-filter:none;-webkit-backdrop-filter:none;background:#251c15}html[data-theme=light] .masthead .utility-links{background:#fffaf2}}

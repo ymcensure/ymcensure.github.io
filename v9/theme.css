@@ -1,0 +1,117 @@
+/* YMcensure's optional light appearance. Existing dark art direction remains
+   the default. Only surrounding surfaces change: device interiors and pixels
+   of the supplied screenshots/recordings are never recolored or inverted. */
+.theme-toggle{
+ position:absolute;left:36px;top:31px;width:44px;height:44px;min-width:44px;display:grid;place-items:center;
+ border:1px solid rgba(232,201,158,.27);border-radius:14px;background:rgba(37,28,21,.78);color:#eac67e;
+ cursor:pointer;padding:0;box-shadow:0 3px 12px rgba(0,0,0,.10);transition:background .18s ease,border-color .18s ease,transform .28s cubic-bezier(.22,1,.36,1);
+}
+.theme-toggle svg{width:21px;height:21px;display:block;pointer-events:none}
+.theme-toggle .theme-moon{display:none}.theme-toggle[aria-pressed="true"] .theme-sun{display:none}.theme-toggle[aria-pressed="true"] .theme-moon{display:block}
+.theme-toggle:active{transform:scale(.965)}.theme-toggle:focus-visible{outline:2.5px solid #ffd427;outline-offset:3px;border-radius:14px}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.theme-toggle{backdrop-filter:blur(12px) saturate(1.25);-webkit-backdrop-filter:blur(12px) saturate(1.25)}}
+@media (hover:hover) and (pointer:fine){.theme-toggle:hover{background:#302418;border-color:rgba(244,214,166,.48)}}
+@media(max-width:720px){.theme-toggle{left:auto;right:13px;top:18px}}
+@media(max-width:370px){.theme-toggle{right:7px}}
+
+:root[data-theme="light"]{
+ color-scheme:light;
+ --bg:#faf8f4;--text:#211b16;--muted:#675b50;--yellow:#ffd427;
+ --light-muted:#675b50;--light-subtle:#76695d;--light-accent:#955017;--light-focus:#8f4a0b;
+ --light-surface:#fffdf9;--light-line:#ddd2c4;
+}
+/* An airy warm-white canvas, quiet ink typography and real warm rays only
+   behind the product. Keep the hero visual the same genuine asset. */
+:root[data-theme="light"] body{background:var(--bg);color:var(--text)}
+:root[data-theme="light"] .masthead,:root[data-theme="light"] footer{background:var(--bg)}
+:root[data-theme="light"] .wordmark{color:#211b16}
+:root[data-theme="light"] .wordmark svg{color:#b27306}
+:root[data-theme="light"] :is(.plain-link,.quiet-link,.subnav a,.footer-inner nav a,.footer-external a){color:#695648}
+:root[data-theme="light"] :is(.plain-link,.quiet-link,.subnav a,.footer-inner nav a,.footer-external a):hover{color:#351e0e}
+:root[data-theme="light"] .subnav a[aria-current=page]{color:#8f4a0b}
+:root[data-theme="light"] .theme-toggle{background:rgba(255,255,255,.78);color:#965119;border-color:#cdbba6;box-shadow:0 3px 12px rgba(91,58,18,.07)}
+@media (hover:hover) and (pointer:fine){:root[data-theme="light"] .theme-toggle:hover{background:#fff7e9;border-color:#ae814e}}
+:root[data-theme="light"] .download-hero,:root[data-theme="light"] .platform-hero{
+ background:radial-gradient(ellipse at 50% 81%,#ffe4b9 0%,#fff5e5 34%,var(--bg) 78%);
+}
+:root[data-theme="light"] .ymc-stage-atmosphere{opacity:.42}
+:root[data-theme="light"] .download-hero:after,:root[data-theme="light"] .platform-hero:after{background:linear-gradient(transparent,var(--bg) 76%)}
+:root[data-theme="light"] .hero-copy h1{color:var(--text)}
+:root[data-theme="light"] .hero-copy p{color:#635548}
+:root[data-theme="light"] .device-figure .laptop{filter:drop-shadow(0 26px 37px rgba(70,39,13,.22))}
+:root[data-theme="light"] .device-figure figcaption,:root[data-theme="light"] .phone-figure figcaption,:root[data-theme="light"] .phone-figure.ios-demo figcaption{color:#665747;background:rgba(255,252,245,.87);text-shadow:none}
+:root[data-theme="light"] .ios-demo-stage:after{opacity:.35}
+/* All text-bearing UI surfaces have explicit light foregrounds. Accent text
+   uses a darker amber, not the low-contrast bright yellow of the dark theme. */
+:root[data-theme="light"] :is(.feature-item h3,.versions h2,.lab-section h2,.platform-features>h2,.about-heading h2,.about-flow h3,.about-note h3){color:var(--text)}
+:root[data-theme="light"] :is(.feature-item p,.versions>p,.lab-intro,.lab-section>p:not(.lab-intro),.reading-head p,.about-heading p,.about-flow p,.about-note p){color:var(--light-muted)}
+:root[data-theme="light"] :is(.feature-line-icon,.doc-row>svg:first-child,.doc-row>svg:last-child,.about-intro .about-kicker,.about-note>svg){color:var(--light-accent)}
+:root[data-theme="light"] .feature-item:hover .feature-line-icon,:root[data-theme="light"] .feature-item:active .feature-line-icon{color:#734012}
+:root[data-theme="light"] :is(.versions .fineprint,.footer-inner p,.doc-row>div>span){color:var(--light-subtle)}
+:root[data-theme="light"] footer,:root[data-theme="light"] .about-source{border-color:var(--light-line)}
+:root[data-theme="light"] .link-list,:root[data-theme="light"] .doc-row{border-color:var(--light-line)}
+:root[data-theme="light"] .doc-row{color:var(--text)}
+:root[data-theme="light"] .doc-row:hover{color:#713f13}
+:root[data-theme="light"] .about-doc-link{color:#8f4a0b}
+/* Tinted glass: retain the approved yellow primary and burnt orange secondary
+   with a dark enough orange tint for white text on the warm light canvas. */
+:root[data-theme="light"] .button{
+ --glass-solid:#ffd427;--glass-transmission:rgba(255,214,44,.94);
+ --glass-edge:rgba(160,110,15,.30);--glass-top-edge:rgba(255,253,230,.78);--glass-flare:rgba(255,251,222,.22);color:#20180a;
+}
+:root[data-theme="light"] .telegram-button{
+ --glass-solid:#a74512;--glass-transmission:rgba(160,55,14,.93);
+ --glass-edge:rgba(107,38,12,.29);--glass-top-edge:rgba(239,177,128,.48);--glass-flare:rgba(255,213,181,.10);color:#fff;
+}
+:root[data-theme="light"] .telegram-button svg{color:#fff}
+:root[data-theme="light"] :is(.platform-badge,.ios-demo-control){
+ --glass-solid:#fffcf6;--glass-transmission:rgba(255,253,247,.82);
+ --glass-edge:rgba(112,83,47,.27);--glass-top-edge:rgba(165,122,68,.45);--glass-flare:rgba(255,255,255,.25);
+ color:#302219;border-color:var(--glass-edge);
+}
+:root[data-theme="light"] .platform-badge>svg:first-child,:root[data-theme="light"] .platform-badge:hover>svg:first-child,:root[data-theme="light"] .platform-badge>svg:last-child{color:#955017}
+:root[data-theme="light"] .platform-badge>span>span{color:#675b50}
+/* Native disclosure, including the no-script flow variant. */
+:root[data-theme="light"] .platform-select{color:var(--text);--platform-rim:rgba(121,85,41,.25);--platform-rim-top:rgba(169,124,61,.38);--platform-fill:#fffdf8}
+:root[data-theme="light"] .platform-select-trigger{color:var(--text);box-shadow:0 6px 21px rgba(73,40,9,.08)}
+:root[data-theme="light"] .platform-select[open]>.platform-select-trigger{border-color:#c3a475;border-top-color:#bd985f}
+:root[data-theme="light"] :is(.platform-select-symbol,.platform-select-chevron,.platform-select-option>svg:first-child,.platform-select-option>svg:last-child){color:#955017}
+:root[data-theme="light"] .platform-select-panel{background:#fffdf8;color:var(--text);border-color:#ddc8ab;box-shadow:0 14px 36px rgba(78,43,11,.16)}
+:root[data-theme="light"] .platform-select-panel li+li{border-top-color:#e7dbcc}
+:root[data-theme="light"] .platform-select-option{color:var(--text)}
+:root[data-theme="light"] .platform-select-option small{color:#6b5b4b}
+:root[data-theme="light"] .platform-select-option:hover,:root[data-theme="light"] .platform-select-option:focus-visible,:root[data-theme="light"] .platform-select-option:active{background:#f9eddb}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ :root[data-theme="light"] .platform-select-trigger{background:rgba(255,253,248,.80)}
+ :root[data-theme="light"] .platform-select-panel{background:rgba(255,253,248,.94)}
+}
+@media (hover:hover) and (pointer:fine){:root[data-theme="light"] .platform-select-trigger:hover{background:#fff5e6;border-color:#c6a575}}
+/* A/B selector and controls are page chrome, not part of the recording. */
+:root[data-theme="light"] :is(.ios-compare,.ios-compare-label,.ios-demo-controls,.ios-noscript-note){color:#675548}
+:root[data-theme="light"] .ios-demo-status{color:#82430f}
+:root[data-theme="light"] .ios-segments{background:#fffaf0;border-color:#cfbda4}
+:root[data-theme="light"] .ios-ab-button{color:#493729}
+:root[data-theme="light"] .ios-ab-button[aria-pressed="true"]{background:#ffd427;color:#20180a;box-shadow:0 1px 5px rgba(80,46,10,.12)}
+:root[data-theme="light"] .ios-ab-button[aria-pressed="false"]:hover{background:#f3e5ce}
+:root[data-theme="light"] .ios-demo-control svg{color:#995018}
+:root[data-theme="light"] .ios-sound-control[data-sound="true"]{color:#8f4a0b;border-color:#b88b4b}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root[data-theme="light"] .ios-segments{background:rgba(255,250,240,.79)}}
+/* Editorial About diagram, source and information callouts. */
+:root[data-theme="light"] .about-flow li{background:linear-gradient(145deg,#fffdfa,#fff8eb);border-color:#e0d1bf}
+:root[data-theme="light"] .about-step{background:#ffdfa0;border-color:#e8c479;color:#74400d}
+:root[data-theme="light"] .about-result p{border-top-color:#e3d3bd}
+:root[data-theme="light"] .about-result strong{color:#895017}
+:root[data-theme="light"] .about-result p:last-child strong{color:var(--text)}
+:root[data-theme="light"] .about-note{background:#fffaf2;border-color:#dfcdb5}
+/* Warm high-contrast keyboard ring on ivory (rather than pale yellow). */
+:root[data-theme="light"] :is(a,button,summary):focus-visible{outline-color:var(--light-focus)!important}
+:root[data-theme="light"] .theme-toggle:focus-visible{outline-color:var(--light-focus)}
+@media(prefers-reduced-motion:reduce){.theme-toggle,.theme-toggle:active{transition:none!important;transform:none!important}}
+@media(prefers-reduced-transparency:reduce){
+ .theme-toggle{background:#271c14!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ :root[data-theme="light"] .theme-toggle{background:#fffdf8!important}
+ :root[data-theme="light"] .ymc-stage-atmosphere{opacity:.40}
+ :root[data-theme="light"] :is(.platform-select-trigger,.platform-select-trigger:hover,.platform-select-panel,.ios-segments){background:#fffdf7!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ :root[data-theme="light"] :is(.about-flow li,.about-note){background:#fffaf2}
+ :root[data-theme="light"] .about-step{background:#ffdfa0}
+}

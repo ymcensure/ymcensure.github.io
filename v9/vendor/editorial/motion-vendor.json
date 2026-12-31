@@ -1,0 +1,37 @@
+[
+  {
+    "file": "gsap.min.js",
+    "source": "gsap@3.15.1/dist/gsap.min.js",
+    "sha256": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+    "bytes": 73357,
+    "package_integrity": "sha512-63yjWRFWj3QRP1UOuD8kcidCcy3nxb1mMRpwHr/xJRvPfm9GtWOXFAYUiL0ro1fgPq2nY53LR+98pAgy9BumBg=="
+  },
+  {
+    "file": "ScrollTrigger.min.js",
+    "source": "gsap@3.15.1/dist/ScrollTrigger.min.js",
+    "sha256": "b5bb360661f478f0ff6ffa11500d8ce5e2b6aaf6f7288237cdca3aac9548035a",
+    "bytes": 44683,
+    "package_integrity": "sha512-63yjWRFWj3QRP1UOuD8kcidCcy3nxb1mMRpwHr/xJRvPfm9GtWOXFAYUiL0ro1fgPq2nY53LR+98pAgy9BumBg=="
+  },
+  {
+    "file": "lenis.min.js",
+    "source": "lenis@1.3.32/dist/lenis.min.js",
+    "sha256": "be2b1f28bf56b848ae9e1a43edd0ab44def7f87ecd5268e1f7b6f4efce1a69dc",
+    "bytes": 24636,
+    "package_integrity": "sha512-tDXuM5pj4RvZ3XIqp112ysB0k81Kzbv6I99vfk8QuDTTp2PEZ/3nZRRmYPPHCdvsTo4sgeU9O2gk2xazlTjDig=="
+  },
+  {
+    "file": "lenis.css",
+    "source": "lenis@1.3.32/dist/lenis.css",
+    "sha256": "882ccdda182328488642848831feff247835621b88438290358bc6ef6a604a3c",
+    "bytes": 551,
+    "package_integrity": "sha512-tDXuM5pj4RvZ3XIqp112ysB0k81Kzbv6I99vfk8QuDTTp2PEZ/3nZRRmYPPHCdvsTo4sgeU9O2gk2xazlTjDig=="
+  },
+  {
+    "file": "lenis-LICENSE.txt",
+    "source": "lenis@1.3.32/LICENSE",
+    "sha256": "7d1896b31f2eed9f286b05faca067c4e35b2f109ae7c4ed5105220e2d2820228",
+    "bytes": 1088,
+    "package_integrity": "sha512-tDXuM5pj4RvZ3XIqp112ysB0k81Kzbv6I99vfk8QuDTTp2PEZ/3nZRRmYPPHCdvsTo4sgeU9O2gk2xazlTjDig=="
+  }
+]

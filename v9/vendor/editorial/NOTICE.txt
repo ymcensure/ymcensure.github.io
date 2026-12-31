@@ -1,0 +1,11 @@
+Liquid Glass JavaScript components by Armagan Amcalar (dashersw).
+Source: https://github.com/dashersw/liquid-glass-js
+Pinned commit: 78cb6ccb0b9987bb60a88b14ccbd13a9e6e8ab2a
+container.js is distributed unmodified under the MIT license. See dashersw-LICENSE.txt.
+The local liquid-integration.js adapter invokes upstream methods, renders on demand
+and takes a bounded same-origin image texture, with a native CSS fallback.
+No screenshot library, external fonts or third-party tracking code is shipped.
+IBM Plex: Copyright 2017 IBM Corp. See ../plex-OFL.txt (SIL OFL 1.1).
+
+GSAP and ScrollTrigger 3.15.1: copyright GreenSock; Standard No Charge License https://gsap.com/standard-license/ (not MIT; no visual animation builder competing with Webflow). Original notices retained.
+Lenis 1.3.32: MIT, see lenis-LICENSE.txt. Original npm distribution bytes, checksums in motion-vendor.json.

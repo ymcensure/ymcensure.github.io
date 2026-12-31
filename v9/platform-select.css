@@ -1,0 +1,46 @@
+/* Home-only platform disclosure. The unenhanced details element remains usable
+   with real links; the enhanced panel floats without reflowing the page. */
+.platform-select{position:relative;width:min(100%,360px);margin:26px auto 0;text-align:left;color:#fffdfa;--platform-rim:rgba(255,221,167,.22);--platform-rim-top:rgba(255,234,201,.40);--platform-fill:#211b16}
+.platform-select-trigger{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr) 20px;align-items:center;gap:12px;width:100%;min-height:60px;padding:13px 17px;border-radius:17px;border:1px solid var(--platform-rim);border-top-color:var(--platform-rim-top);background:var(--platform-fill);box-shadow:0 6px 21px rgba(0,0,0,.24);cursor:pointer;list-style:none;user-select:none;text-align:left;font-size:var(--body);font-weight:620;line-height:1.28;letter-spacing:-.018em;transition:background .22s ease,border-color .22s ease,transform .28s cubic-bezier(.22,1,.36,1)}
+.platform-select-trigger::-webkit-details-marker{display:none}.platform-select-trigger::marker{content:""}
+.platform-select-symbol{width:26px;height:26px;color:#edc681}.platform-select-chevron{width:20px;height:20px;color:#d4be9e;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.platform-select[open]>.platform-select-trigger{border-color:rgba(255,221,155,.45);border-top-color:rgba(255,234,193,.64)}
+.platform-select[open] .platform-select-chevron{transform:rotate(180deg)}
+.platform-select-trigger:active{transform:scale(.976);transition:transform .1s ease-out}
+.platform-select-trigger:focus-visible,.platform-select-option:focus-visible{outline:2px solid #ffd427;outline-offset:3px;border-radius:13px}
+.platform-select-panel{list-style:none;margin:8px 0 0;padding:5px;border:1px solid rgba(255,218,165,.23);border-top-color:rgba(255,231,195,.39);border-radius:18px;background:#231d18;box-shadow:0 18px 42px rgba(0,0,0,.46);color:#fffdfa;overflow:hidden}
+.platform-select[data-platform-enhanced][open]{z-index:5}
+.platform-select[data-platform-enhanced]>.platform-select-panel{position:absolute;inset:auto 0 auto;z-index:5;margin-top:8px;top:100%;transform-origin:50% 0}
+.platform-select:not([open])>.platform-select-panel{display:none}
+.platform-select-panel li{margin:0;padding:0}
+.platform-select-panel li+li{border-top:1px solid rgba(227,200,170,.11)}
+.platform-select-option{display:grid;grid-template-columns:29px minmax(0,1fr) 18px;align-items:center;gap:12px;min-height:62px;padding:10px 12px;border-radius:12px;color:#fffdfa;text-decoration:none;transition:background .18s ease,transform .28s cubic-bezier(.22,1,.36,1)}
+.platform-select-option>svg:first-child{width:27px;height:27px;color:#efdfca}.platform-select-option>svg:last-child{width:17px;height:17px;color:#e3ba77;transition:transform .22s ease}
+.platform-select-option>span{display:grid;gap:2px;min-width:0}.platform-select-option strong{font-size:clamp(16px,1.3vw,18px);font-weight:680;line-height:1.2;letter-spacing:-.015em}.platform-select-option small{font-size:13px;font-weight:470;line-height:1.35;color:#c9b9a7}
+.platform-select-option:focus-visible{outline-offset:-3px;background:rgba(255,227,184,.10)}.platform-select-option:active{transform:scale(.978);background:rgba(255,227,184,.10)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .platform-select-trigger{background:rgba(42,33,23,.66);backdrop-filter:saturate(1.45) blur(14px);-webkit-backdrop-filter:saturate(1.45) blur(14px)}
+ .platform-select-panel{background:rgba(31,25,20,.89);backdrop-filter:saturate(1.40) blur(22px);-webkit-backdrop-filter:saturate(1.40) blur(22px)}
+}
+@media (hover:hover) and (pointer:fine){
+ .platform-select-trigger:hover{border-color:rgba(255,221,165,.46);border-top-color:rgba(255,236,205,.57);background:#30271e}
+ @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.platform-select-trigger:hover{background:rgba(53,42,29,.72)}}
+ .platform-select-option:hover{background:rgba(255,227,184,.09)}.platform-select-option:hover>svg:last-child{transform:translateX(2px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .platform-select[data-platform-enhanced][open]>.platform-select-panel{animation:platform-menu-arrive .25s cubic-bezier(.22,1,.36,1) both}
+ @keyframes platform-menu-arrive{from{transform:translateY(-5px) scale(.98);opacity:.86}to{transform:none;opacity:1}}
+}
+@media(max-width:720px){.platform-select{margin-top:22px;max-width:330px}.platform-select-trigger{min-height:58px;padding-inline:14px;gap:10px;border-radius:15px}.platform-select-option{padding-inline:10px;gap:10px}}
+@media(prefers-reduced-transparency:reduce){.platform-select-trigger,.platform-select-trigger:hover,.platform-select-panel{background:#28211a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.platform-select-panel{animation:none!important}.platform-select-option:hover,.platform-select-option:focus-visible{background:#3a3126}}
+@media(prefers-reduced-motion:reduce){.platform-select-trigger,.platform-select-trigger:active,.platform-select-option,.platform-select-option:active,.platform-select-option>svg:last-child{transform:none!important;transition:none!important}.platform-select-chevron{transition:none!important}.platform-select-panel{animation:none!important}}
+
+/* Keep touch targets physically stable through browser focus/click synthesis.
+   The same native dropdown opens in document flow on narrow/coarse screens;
+   its rows never overlap other links or move under a finger as it is lifted. */
+.platform-select-trigger,.platform-select-option{touch-action:manipulation}
+@media (max-width:720px),(pointer:coarse){
+ .platform-select[data-platform-enhanced]>.platform-select-panel{position:static;inset:auto;z-index:auto;transform-origin:center top}
+ .platform-select-trigger,.platform-select-trigger:active,.platform-select-option,.platform-select-option:active,.platform-select-option:hover>svg:last-child{transform:none!important}
+ .platform-select[data-platform-enhanced][open]>.platform-select-panel{animation:none!important;transform:none!important;opacity:1}
+}

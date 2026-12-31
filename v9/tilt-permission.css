@@ -1,0 +1,44 @@
+/* A small, explicit sensor-permission caption, not a new marketing button.
+   The native button remains keyboard accessible; model taps never overlay
+   the iPhone media or its A/B/play/audio controls. */
+.tilt-permission-note {
+  display:block;
+  margin-top:3px;
+  max-width:min(100%,36ch);
+  margin-inline:auto;
+  color:inherit;
+  font-size:clamp(12px,1vw,14px);
+  line-height:1.35;
+}
+.tilt-permission-note[hidden],
+.tilt-permission-trigger[hidden],
+.tilt-permission-status[hidden] {display:none!important}
+.tilt-permission-trigger {
+  display:inline;
+  appearance:none;
+  -webkit-appearance:none;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  color:inherit;
+  font:inherit;
+  text-decoration:underline;
+  text-underline-offset:.2em;
+  text-decoration-color:currentColor;
+  padding:4px 2px;
+  cursor:pointer;
+}
+.tilt-permission-trigger:focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:3px;
+  border-radius:3px;
+}
+.tilt-permission-status {display:inline}
+.laptop[data-tilt-request="true"],
+.ios-demo-stage[data-tilt-request="true"] .ios-phone-face {cursor:pointer}
+.ios-demo-stage[data-tilt-request="true"] .ios-video-pane {cursor:auto}
+@media(prefers-reduced-motion:reduce) {
+ .tilt-permission-note {display:none!important}
+ .laptop[data-tilt-request="true"],
+ .ios-demo-stage[data-tilt-request="true"] .ios-phone-face {cursor:auto}
+}
